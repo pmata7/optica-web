@@ -1,0 +1,18 @@
+SITIO WEB - OPTICA SALUD VISUAL
+================================
+Archivos:
+  index.html            Inicio
+  examen-visual.html    Reserva de examen (sabados) por WhatsApp
+  empresas.html         Operativos opticos para empresas
+  testimonios.html      Testimonios (vacia hasta que tengas opiniones reales)
+  estilos.css           Colores y diseno
+  img/                  Aqui van las fotos
+
+FOTOS (carpeta img/). Nombres exactos:
+  logo.png       tu logo (si no esta, se muestra el nombre en texto)
+  portada.jpg    foto principal del inicio
+  empresas.jpg   foto para la pagina de empresas
+Mientras una foto no exista, esa zona se ve como un bloque suave de color.
+Tamano recomendado: maximo 1600 px de ancho y menos de 400 KB por foto.
+
+PUBLICAR GRATIS (Cloudflare Pages): subir ESTA carpeta completa con "Direct Upload".

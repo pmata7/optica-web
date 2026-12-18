@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva tu examen visual · Óptica Salud Visual</title>
+<meta name="description" content="Reserva tu examen visual los sábados en Óptica Salud Visual, Puente Alto. Confirma por WhatsApp.">
+<meta property="og:title" content="Reserva tu examen visual · Óptica Salud Visual">
+<meta property="og:description" content="Reserva tu examen visual los sábados en Óptica Salud Visual, Puente Alto. Confirma por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="estilos.css">
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="img/logo.png" alt="Óptica Salud Visual" onerror="this.replaceWith(document.createTextNode('Óptica Salud Visual'))"></a>
+<nav aria-label="Menú principal"><a href="index.html">Inicio</a><a href="examen-visual.html" class=on>Examen visual</a><a href="empresas.html">Empresas</a><a href="testimonios.html">Testimonios</a></nav>
+</div></header>
+<main>
+<section><div class="wrap split">
+<div>
+<h1>Reserva tu examen visual</h1>
+<p class="lead">Atendemos con hora los sábados, de 10:00 a 15:30. Elige el día y te confirmamos por WhatsApp.</p>
+<h3 style="margin-top:18px">Cómo funciona</h3>
+<ul class="chk">
+<li>Elige el sábado que te acomode.</li>
+<li>Completa tu nombre y pulsa el botón.</li>
+<li>Se abre WhatsApp con tu solicitud ya escrita. Solo tienes que enviarla.</li>
+<li>Te confirmamos la hora por el mismo chat.</li>
+</ul>
+<p class="nota">Tu hora queda reservada cuando te la confirmamos por WhatsApp.</p>
+<p><strong>Dónde:</strong> Eyzaguirre 077, local 2, Puente Alto. <a href="https://www.google.com/maps/search/?api=1&query=Eyzaguirre+077+Puente+Alto" target="_blank" rel="noopener">Cómo llegar</a></p>
+</div>
+<form class="res" id="form-reserva">
+<div><label for="nombre">Tu nombre</label><input id="nombre" required autocomplete="name" placeholder="Nombre y apellido"></div>
+<div><label for="fecha">Sábado</label><select id="fecha" required></select></div>
+<div><label for="franja">Horario preferido</label>
+<select id="franja">
+<option>Mañana (10:00 a 13:00)</option>
+<option>Tarde (13:00 a 15:30)</option>
+<option>Cualquier horario</option>
+</select></div>
+<button class="btn btn-w" type="submit">Enviar solicitud por WhatsApp</button>
+<p class="nota">Si prefieres otro día de la semana, escríbenos directo por WhatsApp.</p>
+</form>
+</div></section>
+</main>
+<script>
+(function(){
+  var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var sel=document.getElementById("fecha");
+  var d=new Date(); d.setHours(12,0,0,0);
+  var dias=(6-d.getDay()+7)%7;           // días hasta el próximo sábado (0 si hoy es sábado)
+  d.setDate(d.getDate()+dias);
+  for(var i=0;i<6;i++){
+    var t="Sábado "+d.getDate()+" de "+meses[d.getMonth()]+" de "+d.getFullYear();
+    var o=document.createElement("option"); o.textContent=t; sel.appendChild(o);
+    d.setDate(d.getDate()+7);
+  }
+  document.getElementById("form-reserva").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=document.getElementById("nombre").value.trim();
+    var f=sel.value, h=document.getElementById("franja").value;
+    var msg="Hola, soy "+n+". Quiero reservar un examen visual el "+f+", en horario: "+h+". ¿Me confirman disponibilidad?";
+    window.open("https://wa.me/56921797526?text="+encodeURIComponent(msg),"_blank");
+  });
+})();
+</script>
+
+<footer>
+<div class="wrap">
+<div><h4>Dónde estamos</h4><p>Eyzaguirre 077, local 2, Puente Alto</p><p><a href="https://www.google.com/maps/search/?api=1&query=Eyzaguirre+077+Puente+Alto" target="_blank" rel="noopener">Cómo llegar</a></p><p>Estacionamiento disponible (consulta condiciones al llegar).</p></div>
+<div><h4>Horarios</h4><p>Lunes a viernes<br>10:00 a 19:00 h</p><p>Sábados<br>10:00 a 15:30 h</p></div>
+<div><h4>Escríbenos</h4><p><a href="https://wa.me/56921797526?text=Hola%2C%20quiero%20consultar%20en%20%C3%93ptica%20Salud%20Visual." target="_blank" rel="noopener">WhatsApp +56 9 2179 7526</a></p><p><a href="mailto:opticasaludvisualspa@gmail.com">opticasaludvisualspa@gmail.com</a></p></div>
+<div><h4>Síguenos</h4><p><a href="https://www.instagram.com/optica_saludvisual2022" target="_blank" rel="noopener">Instagram @optica_saludvisual2022</a></p></div>
+<div class="copy">© Óptica Salud Visual SpA · Puente Alto, Chile</div>
+</div>
+</footer>
+
+</body>
+</html>
